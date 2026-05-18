@@ -1,0 +1,13 @@
+<h2>User Summary Component</h2>
+
+<div *ngIf="status === 'pending'">
+  Loading user...
+</div>
+
+<div *ngIf="status === 'failure'" class="error">
+  Failed to load user
+</div>
+
+<div *ngIf="status === 'success'" class="success">
+  {{ user?.name }}
+</div>

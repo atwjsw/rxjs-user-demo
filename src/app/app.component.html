@@ -1,0 +1,141 @@
+<h2>Cross Border Route Check</h2>
+
+<label>Source City</label>
+<br />
+
+<select [formControl]="sourceCityControl">
+  <option [ngValue]="null">
+    Select source city
+  </option>
+
+  <option
+    *ngFor="let city of cities"
+    [ngValue]="city"
+  >
+    {{ city.name }} - {{ city.country }}
+  </option>
+</select>
+
+<br />
+<br />
+
+<label>Destination City</label>
+<br />
+
+<select [formControl]="destCityControl">
+  <option [ngValue]="null">
+    Select destination city
+  </option>
+
+  <option
+    *ngFor="let city of cities"
+    [ngValue]="city"
+  >
+    {{ city.name }} - {{ city.country }}
+  </option>
+</select>
+
+<hr />
+
+<div *ngIf="isCrossBorderRoute === null">
+  Please select both source and destination city.
+</div>
+
+<div
+  *ngIf="isCrossBorderRoute === false"
+  style="
+    background: green;
+    color: white;
+    padding: 12px;
+    border-radius: 4px;
+  "
+>
+  Domestic route.
+  Cross-border eligibility is not required.
+</div>
+
+<div *ngIf="isCrossBorderRoute === true">
+
+  <div
+    *ngIf="eligibilityUiStatus === 'pending'"
+    style="
+      background: red;
+      color: white;
+      padding: 12px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    "
+  >
+    Checking cross-border eligibility...
+  </div>
+
+  <div
+    *ngIf="eligibilityUiStatus === 'eligible'"
+    style="
+      background: green;
+      color: white;
+      padding: 12px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    "
+  >
+    Cross-border shipment allowed.
+
+    <br />
+
+    User:
+    {{ crossBorderState.crossBorderEligibility?.userCode }}
+  </div>
+
+  <div
+    *ngIf="eligibilityUiStatus === 'not-eligible'"
+    style="
+      background: red;
+      color: white;
+      padding: 12px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    "
+  >
+    Hard validation error:
+
+    <br />
+
+    User is NOT eligible for cross-border shipment.
+  </div>
+
+  <div
+    *ngIf="eligibilityUiStatus === 'record-not-found'"
+    style="
+      background: orange;
+      color: black;
+      padding: 12px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    "
+  >
+    Soft warning:
+
+    <br />
+
+    Cross-border eligibility record was not found.
+  </div>
+
+  <div
+    *ngIf="eligibilityUiStatus === 'transport-error'"
+    style="
+      background: darkred;
+      color: white;
+      padding: 12px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    "
+  >
+    System error:
+
+    <br />
+
+    Unable to retrieve cross-border eligibility.
+  </div>
+
+</div>
