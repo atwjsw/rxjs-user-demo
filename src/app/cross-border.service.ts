@@ -21,7 +21,7 @@ export class CrossBorderService {
     | 'eligible'
     | 'not-eligible'
     | 'record-not-found'
-    | 'transport-error' = 'transport-error';
+    | 'transport-error' = 'eligible';
 
   crossBorderState$: Observable<CrossBorderState> = this.getCrossBorderEligibility()
     .pipe(

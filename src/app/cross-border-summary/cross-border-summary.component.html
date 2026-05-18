@@ -1,0 +1,20 @@
+<h3>Cross Border State Summary</h3>
+
+<div>
+  API Status:
+  {{ crossBorderState.status }}
+</div>
+
+<div *ngIf="crossBorderState.crossBorderEligibility">
+  User Code:
+  {{ crossBorderState.crossBorderEligibility.userCode }}
+</div>
+
+<div *ngIf="crossBorderState.crossBorderEligibility">
+  Has Authority:
+  {{ crossBorderState.crossBorderEligibility.hasAuthority }}
+</div>
+
+<div *ngIf="crossBorderState.status === 'pending'">
+  Loading eligibility state...
+</div>

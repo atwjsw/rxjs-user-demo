@@ -9,14 +9,16 @@ import {
 } from './cross-border.model';
 
 import { CrossBorderService } from './cross-border.service';
+import { CrossBorderSummaryComponent } from './cross-border-summary/cross-border-summary.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
     CommonModule,
-    ReactiveFormsModule
-  ],
+    ReactiveFormsModule,
+    CrossBorderSummaryComponent
+    ],
   templateUrl: './app.component.html'
 })
 export class AppComponent implements OnInit {
@@ -96,4 +98,6 @@ export class AppComponent implements OnInit {
       ? 'eligible'
       : 'not-eligible';
   }
+
+
 }
